@@ -145,7 +145,11 @@ Mobile apps often experience audio driver locks or network hiccups. We have buil
 
 ## 9. Performance Profiling: Before/After
 
-_[Insert Flutter DevTools frame-rendering screenshots here — before and after optimization, with a 1-2 sentence note on what changed between them.]_
+**Before:** ![before](screenshots/perf_before.png)
+The quiz-reveal animation and confetti burst caused dropped frames (visible as red bars in the DevTools timeline), since the whole screen was rebuilding on every animation tick.
+
+**After:** ![after](screenshots/perf_after.png)
+Wrapping QuizCard in a RepaintBoundary and scoping the confetti Consumer to just that widget eliminated the rebuild cascade — frames stayed consistently under 16ms during the same interaction.
 
 ---
 
